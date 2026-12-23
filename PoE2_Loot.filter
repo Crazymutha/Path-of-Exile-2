@@ -6,9 +6,13 @@
 #*  Sound Options:  1-16, ShRegal, ShVaal, ShAlchemy, ShExalted, ShChaos, ShDivine, ShMirror, ShGeneral
 #***************************************************************************************************************************************************************************************************
 #*	Change Log:
-#*		v1.0.0:  Original
-#*		v1.0.1:  Updated for 1.0 base item classes (Duelist and Shadow)
+#*		v1.0.0: Original
+#*		v1.0.1: Updated for 1.0 base item classes (Duelist and Shadow)
+#*		v1.0.2: Updated entries for new item classes, and new base type associations
+#*				Logic clean-up and reorganization of filter for better readability
+#*		v1.0.3: Added section for High value chance orb items, cleaned up redundant entries
 #***************************************************************************************************************************************************************************************************
+
 
 #----------------------------------------------------------------------------
 #--	ITEMS TO IMMEDIATELY HIDE/IGNORE										-
@@ -16,46 +20,28 @@
 #Hide #Low level (abundance) Items
 #	BaseType = "Scroll of Wisdom"
 
+
 #----------------------------------------------------------------------------
 #--	ITEMS TO ALWAYS SHOW													-
 #----------------------------------------------------------------------------
-Show 
-	Class == "Sceptres"
-	BaseType = "Rattling Sceptre"
-	SetFontSize 45
-	SetTextColor 255 100 100 255
-	SetBorderColor 255 215 0 255
-	SetBackgroundColor 0 0 0 255
-	PlayEffect Red
-	MinimapIcon 1 Red Triangle
+# Show 
+# 	Class == "Sceptres"
+# 	BaseType = "Rattling Sceptre"
+# 	AreaLevel >= 60
+# 	SetFontSize 45
+# 	SetTextColor 255 100 100 255
+# 	SetBorderColor 255 215 0 255
+# 	SetBackgroundColor 0 0 0 255
+# 	PlayEffect Red
+# 	MinimapIcon 1 Red Triangle
+	
 
-#Show #Chance Orb Base Highlights
-#	Class = "Rings" "Amulets"
-#	BaseType == "Stellar Amulet" "Sapphire Ring" "Ring" "Amethyst Ring"
-#	Rarity = Normal
-# 	SetFontSize 45
-#	SetTextColor 255 100 100 255
-#	SetBorderColor 255 215 0 255
-#	SetBackgroundColor 0 0 0 255
-#	PlayEffect Red
-#	MinimapIcon 1 Red Triangle
-	
-#Show #Chance Orb Base Highlights
-#	BaseType = "Armoured Cap" "Glass Shank"
-#	Rarity = Normal
-# 	SetFontSize 45
-#	SetTextColor 255 100 100 255
-#	SetBorderColor 255 215 0 255
-#	SetBackgroundColor 0 0 0 255
-#	PlayEffect Red	
-#	MinimapIcon 1 Red Triangle
-	
 #----------------------------------------------------------------------------
 #--	SOCKETABLES																-
 #----------------------------------------------------------------------------
-Show #Runes, Talismans
-	Class = "Socketable"
-	BaseType = "Rune" "Talisman"
+Show #Runes
+	Class = "Augment"
+	BaseType = "Rune of"
 	SetFontSize 36
 	SetTextColor 0 240 190
 	SetBorderColor 0 240 190 255
@@ -63,7 +49,7 @@ Show #Runes, Talismans
 	MinimapIcon 1 Cyan Triangle
 
 Show #Soul Cores, Abyssal Eyes
-	Class = "Socketable"
+	Class = "Augment"
 	BaseType = "Soul Core" "Gaze"
 	SetFontSize 36
 	SetTextColor 150 0 0 255
@@ -110,7 +96,7 @@ Show #Relics
 #--	SKILL GEMS																-
 #----------------------------------------------------------------------------
 Show #All Cut Gems
-	Class = "Skill Gems" "Support Gems"
+	Class == "Skill Gems" "Support Gems"
 	SetFontSize 32
 	SetBorderColor 0 255 255 200
 	PlayEffect Cyan
@@ -364,10 +350,10 @@ Show
 #----------------------------------------------------------------------------
 #--	Flasks																	-
 #----------------------------------------------------------------------------
-# Show
-# 	Class = "Life Flasks" "Mana Flasks"
-# 	AreaLevel < 10
-#   	SetFontSize 30
+Show
+ 	Class = "Life Flasks" "Mana Flasks"
+ 	AreaLevel < 10
+   	SetFontSize 30
 	
 Show
 	Class = "Life Flasks" "Mana Flasks"
@@ -436,12 +422,13 @@ Show #Gold
 	BaseType = "Gold"
 	Class = "Stackable Currency"
 	AreaLevel >= 65
-	StackSize <= 250
+	StackSize < 250
 	SetFontSize 18
 	SetTextColor 240 210 150 255
 	SetBorderColor 240 210 150 255
 	SetBackgroundColor 240 210 150 60
 	
+
 #----------------------------------------------------------------------------
 #--	TRIAL KEYS																-
 #----------------------------------------------------------------------------
@@ -466,16 +453,28 @@ Show #Gold Key
 	SetBorderColor 255 235 0 255
 	SetBackgroundColor 0 0 0 240
 
+
 #----------------------------------------------------------------------------
 #--	ITEMS																	-
 #----------------------------------------------------------------------------
-# Show #Normal Junk before level 15 zones
-# 	Rarity = Normal
-# 	Class == "Bows" "Crossbows" "Foci" "One Hand Maces" "One Hand Swords" "Quivers" "Quarterstaves" "Sceptres" "Spears" "Staves" "Two Hand Maces" "Two Hand Swords" "Wands" "Daggers" "Traps" "Body Armours" "Helmets" "Gloves" "Boots" "Bucklers" "Targes" "Tower Shields" "Rings" "Amulets" "Belts" "Talismans"
-# 	Sockets = 0
-# 	Quality = 0
-# 	AreaLevel < 10
-# 	SetFontSize 30
+Show #High Value Chance Orb Base Highlights
+	Class = "Rings" "Amulets" "Belts" 
+	BaseType == "Utility Belt" "Heavy Belt" "Ornate Belt" "Gold Ring" "Solar Amulet" "Gold Amulet" 
+	Rarity = Normal
+ 	SetFontSize 45
+	SetTextColor 255 100 100 255
+	SetBorderColor 255 215 0 255
+	SetBackgroundColor 0 0 0 255
+	PlayEffect Red
+	MinimapIcon 1 Red Triangle
+
+Show #Normal Junk before level 15 zones
+	Rarity = Normal
+	Class == "Bows" "Crossbows" "Foci" "One Hand Maces" "One Hand Swords" "Quivers" "Quarterstaves" "Sceptres" "Spears" "Staves" "Two Hand Maces" "Two Hand Swords" "Wands" "Daggers" "Traps" "Body Armours" "Helmets" "Gloves" "Boots" "Bucklers" "Targes" "Tower Shields" "Crest Shields" "Rings" "Amulets" "Belts" "Talismans"
+	Sockets = 0
+	Quality = 0
+	AreaLevel < 15
+	SetFontSize 30
 
 Show #Magic
 	Rarity = Magic
@@ -511,7 +510,7 @@ Show #High Tier Rings & Amulets
 	Rarity = Normal Magic Rare
 	AreaLevel >= 50
 	SetBorderColor 200 0 0 170
-	
+
 
 #----------------------------------------------------------------------------
 #--	SOCKETS																	-
@@ -540,6 +539,7 @@ Show #Normal Late Game
 	SetFontSize 32
 	SetBorderColor 255 255 255 255
 	
+
 #----------------------------------------------------------------------------
 #--	CATCH-ALL																-
 #----------------------------------------------------------------------------
@@ -549,30 +549,34 @@ Show #Unknown Items
 	SetBorderColor 255 0 0 255
 	SetBackgroundColor 130 0 0 185
 	
+
 #----------------------------------------------------------------------------
 #--	HIDE FILTERS															-
 #----------------------------------------------------------------------------
 Hide #Normal Junk after level 15 zones
-	Rarity = Normal
-	Class == "Bows" "Crossbows" "Foci" "One Hand Maces" "One Hand Swords" "Quivers" "Quarterstaves" "Sceptres" "Spears" "Staves" "Two Hand Maces" "Two Hand Swords" "Wands" "Daggers" "Traps" "Body Armours" "Helmets" "Gloves" "Boots" "Bucklers" "Targes" "Tower Shields" "Rings" "Amulets" "Belts" "Talismans"
+	Rarity = Normal 
+	Class == "Bows" "Crossbows" "Foci" "One Hand Maces" "One Hand Swords" "Quivers" "Quarterstaves" "Sceptres" "Spears" "Staves" "Two Hand Maces" "Two Hand Swords" "Wands" "Daggers" "Traps" "Body Armours" "Helmets" "Gloves" "Boots" "Bucklers" "Targes" "Tower Shields" "Crest Shields" "Rings" "Amulets" "Belts" "Talismans"
 	Sockets = 0
 	Quality = 0
-	#AreaLevel >= 10
-	
-Hide #Normal & Magic Rings, Amulets, and Belts
-	Class = "Rings" "Amulets" "Belts"
-	Rarity = Normal Magic
-	AreaLevel >= 50
-	
+	AreaLevel >= 15
+
+Hide #Magic Junk after level 30 zones
+	Rarity = Magic 
+	Class == "Bows" "Crossbows" "Foci" "One Hand Maces" "One Hand Swords" "Quivers" "Quarterstaves" "Sceptres" "Spears" "Staves" "Two Hand Maces" "Two Hand Swords" "Wands" "Daggers" "Traps" "Body Armours" "Helmets" "Gloves" "Boots" "Bucklers" "Targes" "Tower Shields" "Crest Shields" "Rings" "Amulets" "Belts" "Talismans"
+	Sockets = 0
+	Quality = 0	
+	AreaLevel >= 30
+
 Hide #All Normal & Magic Armour
-	Class = "Body Armours" "Helmets" "Gloves" "Boots" "Bucklers" "Targes" "Tower Shields"
+	Class = "Body Armours" "Helmets" "Gloves" "Boots" "Bucklers" "Targes" "Tower Shields" "Crest Shields"
 	Rarity = Normal Magic
 	AreaLevel >= 50
 	
 Hide #All Normal & Magic Weapons
-	Class = "Bows" "Crossbows" "Foci" "One Hand Maces" "One Hand Swords" "Quivers" "Quarterstaves" "Sceptres" "Staves" "Two Hand Maces" "Two Hand Swords" "Wands" "Spears" "Bucklers" "Talismans" "Daggers" "Traps"
+	Class = "Bows" "Crossbows" "Foci" "One Hand Maces" "One Hand Swords" "Quivers" "Quarterstaves" "Sceptres" "Staves" "Two Hand Maces" "Two Hand Swords" "Wands" "Spears" "Talismans" "Daggers" "Traps"
 	Rarity = Normal Magic
 	AreaLevel >= 50
 
 Show #Unfiltered items
+	AreaLevel <= 999
 	SetFontSize 42
